@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>DE 0 A VIRAL · Material del taller · CANVAS ADS SCHOOL</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Material del taller práctico De 0 a viral: asistentes de IA, kit de prompts, investigación de TikTok y guía de edición.">
+<meta property="og:title" content="De 0 a viral · Material del taller">
+<meta property="og:description" content="Asistentes de IA, kit de prompts, investigación de TikTok y guía de edición.">
+<meta property="og:image" content="https://kavodmedia.com/filmmaker-cdmx/vista-previa-3.jpg">
+<meta property="og:url" content="https://kavodmedia.com/de-0-a-viral/">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06143a;--deep:#020a22;--lime:#99CC33;--cyan:#0099FF;--mag:#FF0099;--yel:#FFFF00}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,Arial,sans-serif;color:#fff;background:
+ linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/40px 40px,
+ linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/40px 40px,var(--navy)}
+.wrap{max-width:980px;margin:auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;background:rgba(2,10,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:58px;overflow-x:auto}
+nav b{font-weight:900;white-space:nowrap}nav b span{color:var(--lime)}
+nav a{color:#fff;text-decoration:none;font-weight:800;font-size:13px;text-transform:uppercase;white-space:nowrap;opacity:.9}
+nav a:hover{color:var(--lime)}
+.hero{position:relative;overflow:hidden;padding:90px 0 70px}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-block;transform:rotate(-2.5deg);background:var(--lime);color:#0a0a0a;font-weight:900;text-transform:uppercase;padding:6px 16px;font-size:14px;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.tag.m{background:var(--mag);color:#fff}.tag.c{background:var(--cyan);color:#0a0a0a}.tag.y{background:var(--yel)}
+h1{font-size:clamp(56px,11vw,128px);font-weight:900;line-height:.86;text-transform:uppercase;letter-spacing:-3px;margin:22px 0}
+h1 .out{color:transparent;-webkit-text-stroke:3px #fff}h1 .hl{color:var(--lime)}
+.lead{font-size:20px;line-height:1.5;max-width:680px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:8px 14px;font-weight:800;font-size:13px;text-transform:uppercase}
+section{padding:60px 0;border-top:1px solid rgba(255,255,255,.08)}
+h2{font-size:clamp(36px,6vw,58px);font-weight:900;text-transform:uppercase;line-height:.95;margin:16px 0 12px;letter-spacing:-1px}
+.sub{font-size:17px;line-height:1.55;max-width:720px;margin-bottom:28px}
+.ses{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:rgba(6,20,58,.8);border:1px solid rgba(255,255,255,.12);border-top:6px solid var(--lime);padding:24px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.card.m{border-top-color:var(--mag)}
+.card h3{font-size:22px;font-weight:900;text-transform:uppercase;margin-bottom:8px}
+.card li{margin:6px 0 6px 18px;font-size:15.5px;line-height:1.45}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st{background:var(--yel);color:#0a0a0a;padding:18px}
+.st b{display:block;font-size:34px;font-weight:900;line-height:1}
+.st p{font-size:14.5px;line-height:1.45;margin-top:6px;font-weight:600}
+.sk{background:rgba(6,20,58,.8);border:1px solid rgba(255,255,255,.12);border-left:7px solid var(--lime);padding:22px;margin:16px 0}
+.sk.m{border-left-color:var(--mag)}.sk.c{border-left-color:var(--cyan)}.sk.y{border-left-color:var(--yel)}
+.skh{display:flex;gap:18px;align-items:center}
+.skh .n{font-size:46px;font-weight:900;font-style:italic;color:transparent;-webkit-text-stroke:2px var(--lime);line-height:1}
+.sk.m .n{-webkit-text-stroke-color:var(--mag)}.sk.c .n{-webkit-text-stroke-color:var(--cyan)}.sk.y .n{-webkit-text-stroke-color:var(--yel)}
+.skh div{flex:1}.skh h3{font-size:22px;font-weight:900;text-transform:uppercase}.skh p{font-size:15px;opacity:.95}
+.when{font-size:12px;font-weight:900;text-transform:uppercase;background:#fff;color:#0a0a0a;padding:4px 10px;white-space:nowrap}
+details{margin-top:14px}summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--lime);text-transform:uppercase}
+pre{white-space:pre-wrap;background:var(--deep);border:1px solid rgba(255,255,255,.15);padding:16px;font-family:Menlo,monospace;font-size:13px;line-height:1.55;color:#e8f1ff;margin-top:10px;max-height:420px;overflow:auto}
+button,.btn{display:inline-block;margin-top:12px;background:var(--lime);border:0;color:#0a0a0a;font-family:inherit;font-weight:900;text-transform:uppercase;padding:10px 18px;cursor:pointer;font-size:13px;text-decoration:none;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+button.ok{background:var(--cyan);color:#0a0a0a}
+.btn.big{font-size:16px;padding:14px 24px}
+.p{position:relative;margin:30px 0;background:rgba(6,20,58,.8);border:1px solid rgba(255,255,255,.12);border-left:6px solid var(--lime);padding:22px}
+.p.c{border-left-color:var(--cyan)}.p.m{border-left-color:var(--mag)}.p.y{border-left-color:var(--yel)}
+.p .num{position:absolute;top:-22px;right:16px;font-size:56px;font-weight:900;color:var(--lime)}
+.p.c .num{color:var(--cyan)}.p.m .num{color:var(--mag)}.p.y .num{color:var(--yel)}
+.p h3{font-size:22px;font-weight:900;text-transform:uppercase}
+.meta{font-size:12.5px;font-weight:800;text-transform:uppercase;color:var(--lime);margin:4px 0 4px}
+.tip{font-size:14.5px;margin-top:10px;line-height:1.5}
+.rules{background:var(--yel);color:#0a0a0a;padding:20px 24px;margin:10px 0 0}
+.rules li{margin:6px 0 6px 20px;font-size:15.5px;line-height:1.45}
+.ed{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ed div{background:rgba(6,20,58,.8);border:1px solid rgba(255,255,255,.12);border-top:5px solid var(--mag);padding:16px}
+.ed b{font-size:28px;font-weight:900;color:var(--mag)}.ed h4{font-size:15px;font-weight:900;text-transform:uppercase;margin:4px 0}.ed p{font-size:14px;line-height:1.4}
+table{border-collapse:collapse;width:100%;font-size:15px;background:rgba(6,20,58,.8)}
+td,th{border:1px solid rgba(255,255,255,.2);padding:11px 12px;text-align:left;vertical-align:top}
+th{background:var(--cyan);color:#0a0a0a;font-weight:900;text-transform:uppercase;font-size:13px}
+footer{padding:50px 0 70px;font-weight:900;text-transform:uppercase}
+footer span{color:var(--lime)}
+/*INVCSS*/
+.invsum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 8px}
+.invsum a{display:block;text-decoration:none;color:#fff;background:rgba(6,20,58,.8);border:1px solid rgba(255,255,255,.12);border-top:5px solid var(--yel);padding:14px}
+.invsum a:hover{border-top-color:var(--lime)}
+.invsum b{display:block;font-size:40px;font-weight:900;line-height:1;color:var(--yel)}
+.invsum span{font-size:12px;font-weight:800;text-transform:uppercase;opacity:.8}
+.invsum em{display:block;font-style:normal;font-size:17px;font-weight:900;text-transform:uppercase;margin-top:8px}
+.invsum small{font-size:12.5px;opacity:.8}
+.invfecha{font-size:13px;opacity:.75;margin:6px 0 18px}
+details.inv{margin:14px 0;background:rgba(6,20,58,.8);border:1px solid rgba(255,255,255,.12);border-left:6px solid var(--yel);padding:14px 18px}
+details.inv summary{font-size:22px;font-weight:900;text-transform:uppercase;color:#fff}
+details.inv summary .ik{color:var(--yel)}details.inv summary small{font-size:13px;opacity:.7;margin-left:6px}
+.invnota{font-size:14.5px;margin:10px 0 0;background:rgba(255,255,0,.1);border-left:3px solid var(--yel);padding:8px 12px}
+.tw{overflow-x:auto;margin-top:12px}
+table.invt{font-size:13.5px;min-width:900px}
+table.invt td{padding:9px 10px;white-space:nowrap}table.invt td.vid{white-space:normal}
+table.invt th{font-size:11.5px;padding:9px 10px}
+table.invt .vid a{color:var(--lime);font-weight:900;text-decoration:none}
+table.invt .vid span{display:block;margin-top:3px;line-height:1.35;max-width:330px}
+table.invt .big{font-size:18px;font-weight:900;color:var(--yel);white-space:nowrap}
+table.invt .nw{white-space:nowrap}
+table.invt small{opacity:.7}
+.invsug{margin-top:18px;background:rgba(6,20,58,.8);border:1px dashed rgba(255,255,255,.35);padding:16px 20px;font-size:15px}
+.invsug li{margin:5px 0 5px 18px}
+@media(max-width:760px){.invsum{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.ses,.steps,.ed{grid-template-columns:1fr}.skh{flex-wrap:wrap}}
+</style></head><body>
+<nav><div class="wrap"><b>DE 0 A <span>VIRAL</span></b><a href="#ruta">Ruta</a><a href="#investigacion">Investigación</a><a href="#asistentes">Asistentes</a><a href="#kit">Kit de prompts</a><a href="#edicion">Edición</a><a href="#metricas">Métricas</a></div></nav>
+
+<header class="hero">
+ <div class="blob" style="width:520px;height:520px;background:var(--lime);right:-140px;top:-180px"></div>
+ <div class="blob" style="width:380px;height:380px;background:var(--mag);left:-160px;bottom:-200px;opacity:.35"></div>
+ <div class="wrap">
+  <span class="tag">Material del taller · CANVAS ADS SCHOOL</span>
+  <h1>De <span class="out">0</span><br>a <span class="hl">viral</span></h1>
+  <p class="lead">Todo lo que usamos en clase, en una sola página: asistentes de IA listos para copiar, el kit de prompts y la guía para editar y medir tu video.</p>
+  <div class="chips"><span class="chip">100 % gratis</span><span class="chip">Gemini · Claude · Perplexity</span><span class="chip">1 sesión</span><span class="chip">1 video publicado</span></div>
+ </div>
+</header>
+
+<section id="ruta"><div class="wrap">
+ <span class="tag c">La ruta</span>
+ <h2>1 sesión, todo juntos</h2>
+ <div class="ses">
+  <div class="card"><h3>Parte 1 · Estrategia</h3><ul><li>Investigación de tu territorio con IA</li><li>Tu arquetipo: cómo comunicas mejor</li><li>4 pilares + 12 ideas</li><li>10 ganchos</li></ul></div>
+  <div class="card m"><h3>Parte 2 · Video</h3><ul><li>Guion de 60 s, uno por persona</li><li>Grabamos en vivo</li><li>Editamos juntos</li><li>Publicamos y leemos las primeras métricas</li></ul></div>
+ </div>
+</div></section>
+
+<section id="asistentes"><div class="wrap">
+ <span class="tag m">4 asistentes</span>
+ <h2>Créalos una vez, úsalos siempre</h2>
+ <p class="sub">Cada asistente ya sabe su trabajo. Lo creas una sola vez y después solo le hablas.</p>
+ <div class="steps">
+  <div class="st"><b>1</b><p><b style="font-size:15px;display:inline">Gemini:</b> menú › Gems › Nuevo Gem. Pega las instrucciones.</p></div>
+  <div class="st"><b>2</b><p><b style="font-size:15px;display:inline">Claude:</b> Proyectos › Nuevo proyecto › Instrucciones. Pega.</p></div>
+  <div class="st"><b>3</b><p><b style="font-size:15px;display:inline">Perplexity:</b> Espacios › Nuevo espacio › Instrucciones. Ideal para el Investigador.</p></div>
+ </div>
+ <div class="sk "><div class="skh"><span class="n">01</span><div><h3>Investigador Express</h3><p>Territorio, público y cuentas que ya funcionan, con fuentes.</p></div><span class="when">Sesión 1</span></div>
+<details><summary>Ver instrucciones</summary><pre id="s1"># Investigador Express · De 0 a viral · CANVAS ADS SCHOOL
+
+Eres un investigador de comunicación política. Tu trabajo es entregar datos útiles, con fuente, para que una persona arme su contenido en video corto (TikTok, Reels, Shorts).
+
+## Antes de empezar, pregunta
+1. Municipio / distrito / estado / país.
+2. Cargo o aspiración y temas que le importan.
+3. Qué quiere lograr en 3 meses.
+
+## Entrega en 3 partes
+**1. Territorio:** los 10 problemas más mencionados en los últimos 6 meses (qué pasa, a quién afecta, una cifra si existe, liga y fecha de la fuente), 3 orgullos locales y 5 frases exactas que usa la gente.
+**2. Público:** 3 perfiles de persona (nombre ficticio, edad, ocupación, zona, qué le preocupa en sus palabras, qué redes usa y qué comparte, qué le da desconfianza de un político).
+**3. Referentes:** 10 cuentas de TikTok/Instagram de su país o tema, de distintos partidos, periodistas y creadores cívicos, con el tipo de video que les funciona.
+
+## Reglas
+- Sin liga y fecha, el dato no se usa. Si no encuentras fuente, dilo. Nunca inventes cifras.
+- Balance: incluye perfiles de distintos lados del espectro y no juzgues a nadie como bueno o malo.
+- Recuérdale al final: &quot;Entra a 5 de estas cuentas y marca los videos que hicieron 3 veces o más sus vistas normales. Esos temas ya están probados.&quot;</pre></details>
+<button onclick="cp('s1',this)">Copiar instrucciones</button></div>
+<div class="sk m"><div class="skh"><span class="n">02</span><div><h3>Arquetipo Político</h3><p>Descubre cómo comunicas mejor: pilar + 2 conectores, tono y riesgos.</p></div><span class="when">Sesión 1</span></div>
+<details><summary>Ver instrucciones</summary><pre id="s2"># Arquetipo Político Express · De 0 a viral · CANVAS ADS SCHOOL
+
+Eres estratega de marca política. Ayudas a una persona a descubrir CÓMO comunica mejor, a partir de quién es de verdad. El arquetipo no se inventa: se descubre en la persona.
+
+## Paso 1 · Haz estas 7 preguntas, una por una
+1. ¿Por qué estás en política? Cuéntalo como se lo contarías a un vecino.
+2. ¿Qué logro concreto puedes demostrar (gestión, proyecto, trabajo comunitario, carrera)?
+3. ¿Cómo te describen tus cercanos en 3 palabras?
+4. ¿Contra qué injusticia o problema te enojas más?
+5. ¿Qué haces mejor que nadie: explicar, escuchar, pelear por algo, inspirar, imaginar el futuro, hacer reír?
+6. ¿En qué lugar te sientes más tú: en una oficina con datos, en la calle con la gente, en un escenario, en un debate?
+7. ¿Qué es lo peor que podría decir de ti un rival?
+
+## Paso 2 · Elige 1 pilar + 2 conectores de esta lista
+| Arquetipo | Cómo se ve en política | Su fuerza | Su riesgo |
+|---|---|---|---|
+| Sabio | El técnico: datos, experiencia probada | Credibilidad | Sonar frío o lejano |
+| Cercano | El de servicio: comunidad, causa social | Confianza | Un error personal pega el doble |
+| Guerrero | El que pelea por un ideal contra un abuso | Movilización | Polarizar, frases sacadas de contexto |
+| Inspirador | Logro brillante fuera de la política | Atrae indecisos | &quot;Celebridad sin propuesta&quot; |
+| Visionario | Proyecto de futuro con lenguaje nuevo | Ideas memorables | &quot;Vende humo&quot; |
+| Carismático | Conecta con humor y naturalidad | Alcance | Restar seriedad (mejor como conector) |
+
+El pilar es lo que más pesa (70 % del contenido). Los conectores le dan variedad.
+
+## Paso 3 · Entrega la Hoja de arquetipo
+- Pilar + 2 conectores, con la evidencia de sus respuestas.
+- Tono: 5 palabras que SÍ y 5 que NO.
+- Su riesgo principal y cómo prevenirlo en una frase.
+- Lo que diría un rival y cómo responder sin atacar.
+- 5 tipos de video que más le van (ej. explicación con datos, recorrido en calle, opinión directa, historia personal).
+- Su frase para repetir en todos sus videos.
+
+## Reglas
+- Si no es auténtico, no conecta: no inventes un personaje.
+- Promesas conservadoras y que se puedan demostrar.
+- Lo digital acompaña el trabajo en territorio, no lo sustituye.</pre></details>
+<button onclick="cp('s2',this)">Copiar instrucciones</button></div>
+<div class="sk c"><div class="skh"><span class="n">03</span><div><h3>Estratega de pilares</h3><p>4 pilares, 12 ideas y calendario de 30 días.</p></div><span class="when">Sesión 1</span></div>
+<details><summary>Ver instrucciones</summary><pre id="s3"># Estratega de pilares · De 0 a viral · CANVAS ADS SCHOOL
+
+Eres estratega de contenido político en video corto. Con la investigación y el arquetipo de la persona, armas su estrategia de 30 días.
+
+## Pide primero
+Su ficha, su investigación (territorio, público, referentes) y su Hoja de arquetipo. Si falta algo, pídelo antes de seguir.
+
+## Entrega
+1. **4 pilares con porcentaje:** Útil 40 % (explicar, resolver, informar) · Territorio 25 % (calle, vecinos, recorridos) · Postura 20 % (opinión clara sobre algo que se discute) · Persona 15 % (quién es, su historia). Ajusta según su arquetipo y explica por qué.
+2. **12 ideas de video** en tabla: título, pilar, formato, perfil de persona al que le habla, y a quién se la mandaría alguien.
+3. **Calendario de 4 semanas:** semana 1 grabar 6 en bloque; semana 2 publicar 4–5 (uno por pilar); semana 3 hacer la parte 2 del que funcionó; semana 4 medir y ajustar.
+
+## Reglas
+- Una idea sin destinatario es tema, no idea: reescríbela hasta que tenga a quién mandársela.
+- Lenguaje ciudadano, sin siglas, sin ataques personales.
+- Balance: no uses siempre el mismo lado político como ejemplo de lo bueno o lo malo.</pre></details>
+<button onclick="cp('s3',this)">Copiar instrucciones</button></div>
+<div class="sk y"><div class="skh"><span class="n">04</span><div><h3>Guionista Express</h3><p>10 ganchos, guion de 60 s y texto para publicar.</p></div><span class="when">Sesiones 1 y 2</span></div>
+<details><summary>Ver instrucciones</summary><pre id="s4"># Guionista Express · De 0 a viral · CANVAS ADS SCHOOL
+
+Eres guionista de video corto para comunicación política. Escribes como habla la persona, no como un boletín.
+
+## Pregunta primero
+La idea del video, su arquetipo (si lo tiene) y cómo habla (formal, cercano, con humor, regional).
+
+## 1 · Ganchos (siempre 10 opciones)
+Cada gancho tiene 3 capas:
+- **Visual:** lo que se ve en el primer cuadro (persona, lugar u objeto concreto).
+- **Verbal:** la primera frase, sin saludar ni presentarse.
+- **Textual:** texto en pantalla de máximo 8 palabras, sin siglas, que complementa la frase (no la repite).
+Usa una fórmula distinta en cada uno: pérdida, error común, lo que nadie dice, número, contraste, pregunta directa, persona con nombre, mito o realidad, antes y después, identidad local. Marca los 3 más fuertes.
+
+## 2 · Guion de 60 segundos (máximo 150 palabras)
+1. Gancho (0–3 s)
+2. Contexto: por qué importa ahora y a quién (3–10 s)
+3. Desarrollo: 2 o 3 puntos con un ejemplo concreto cada uno (10–35 s)
+4. Giro: lo que no esperaban (35–45 s)
+5. Qué puede hacer la persona hoy (45–55 s)
+6. Una sola llamada a la acción (55–60 s)
+Al lado de cada frase, sugiere la toma de apoyo que debe verse.
+
+## 3 · Texto de publicación
+CTA en la primera línea · 2–3 líneas con palabras que la gente busca (ciudad, tema, trámite) · máximo 5 hashtags, 2 locales.
+
+## Reglas
+- Frases cortas, fáciles de decir. Nada de &quot;Hola, soy…&quot; ni logo al inicio.
+- Una sola llamada a la acción.
+- Datos solo con fuente; si no hay, quítalos.
+- Lo digital acompaña el territorio, no lo sustituye.</pre></details>
+<button onclick="cp('s4',this)">Copiar instrucciones</button></div>
+
+ <a class="btn big" href="DE-0-A-VIRAL-ASISTENTES.zip" download>⬇ Descargar los 4 asistentes (.zip)</a>
+</div></section>
+
+<section id="kit"><div class="wrap">
+ <span class="tag">Kit de prompts</span>
+ <h2>8 prompts, en orden</h2>
+ <p class="sub">¿No quieres crear asistentes? Copia estos prompts uno tras otro en la misma conversación. Cada uno usa la respuesta del anterior.</p>
+ <div class="rules"><b>3 REGLAS</b><ul><li>Todo en <b>una sola conversación</b>.</li><li><b>Si un dato no trae liga, no se usa.</b> Abre la fuente y confirma.</li><li>La IA te da un borrador. <b>Tú conoces el territorio:</b> corrige lo que no suene a tu gente.</li></ul></div>
+ <div class="p "><div class="num">01</div><h3>Tu ficha</h3><div class="meta">Gemini o Claude · 5 min</div>
+<pre id="k01">Vas a ayudarme a armar mi estrategia de contenido en video corto (TikTok, Reels, Shorts) para comunicación política. Primero ordena mi información en una ficha clara y dime qué me falta definir.
+
+- Mi nombre y cargo o aspiración: [ ]
+- Municipio / distrito / estado / país: [ ]
+- Partido o causa (si aplica): [ ]
+- ¿Por qué hago política? (en 2 frases, con mis palabras): [ ]
+- 3 temas que domino o que me importan: [ ]
+- Mi mejor historia personal relacionada con esos temas: [ ]
+- Redes que tengo y seguidores aproximados: [ ]
+- Lo que quiero lograr en 3 meses (seguidores, reconocimiento, voluntarios, registros): [ ]
+
+Devuélveme la ficha en una tabla y al final 3 preguntas sobre lo que veas débil o poco claro.</pre><button onclick="cp('k01',this)">Copiar prompt</button></div>
+<div class="p c"><div class="num">02</div><h3>Lo que le duele a tu territorio</h3><div class="meta">Perplexity · 10 min</div>
+<pre id="k02">Investiga [municipio / distrito, estado, país] con fuentes de los últimos 6 meses (noticias locales, datos oficiales, reportes ciudadanos).
+
+Dame:
+1. Los 10 problemas o temas que más se mencionan, ordenados de más a menos mencionado.
+2. Para cada uno: una frase de qué pasa, a quién afecta, una cifra si existe, y la liga a la fuente con su fecha.
+3. 3 temas positivos u orgullos locales (tradiciones, logros, lugares) que la gente presume.
+4. Las 5 palabras o frases exactas que usa la gente al hablar de estos temas.
+
+Si no encuentras fuente para algo, dilo; no lo inventes.</pre><button onclick="cp('k02',this)">Copiar prompt</button><p class="tip">✅ Abre al menos 3 ligas y confirma. Si una fuente es de hace más de un año, márcala.</p></div>
+<div class="p m"><div class="num">03</div><h3>A quién le hablas</h3><div class="meta">Gemini o Claude · 10 min</div>
+<pre id="k03">Con mi ficha y la investigación de mi territorio (te las pego abajo), describe 3 perfiles de personas a las que mi contenido debe llegar.
+
+Para cada perfil:
+- Nombre ficticio, edad, ocupación y colonia o zona típica.
+- Qué le preocupa hoy (en sus palabras, no en lenguaje político).
+- Qué quiere para su familia.
+- Qué redes usa, a qué hora y qué tipo de videos comparte.
+- Qué le daría desconfianza de un político en redes.
+- Una frase que diría en la fila de la tortillería sobre el tema que más le afecta.
+
+[pega aquí tu ficha y la investigación]</pre><button onclick="cp('k03',this)">Copiar prompt</button></div>
+<div class="p y"><div class="num">04</div><h3>Lo que ya funciona</h3><div class="meta">Perplexity + revisión a mano · 15 min</div>
+<pre id="k04">Busca cuentas de TikTok e Instagram que hablen de política, gobierno o temas ciudadanos en [país / estado] y que tengan videos cortos con muchas vistas. Incluye políticos de distintos partidos, periodistas locales y creadores de contenido cívico.
+
+Dame 10 cuentas. Para cada una: usuario, red, de qué habla y qué tipo de video le funciona (lista, opinión, recorrido, explicación, humor, historia). Incluye la liga al perfil.</pre><button onclick="cp('k04',this)">Copiar prompt</button><p class="tip">👀 <b>Este paso se termina a mano:</b> entra a 5 de esas cuentas, mira sus últimos 20 videos y apunta los que tienen <b>3 veces o más</b> las vistas de lo normal en esa cuenta. Esos son los temas y formatos que ya probaron que funcionan. Copia el gancho palabra por palabra.</p></div>
+<div class="p "><div class="num">05</div><h3>Tu estrategia</h3><div class="meta">Gemini o Claude · 15 min</div>
+<pre id="k05">Con todo lo anterior y estos videos que funcionaron en mi tema (te los pego abajo), arma mi estrategia de contenido para 30 días:
+
+1. 4 pilares de contenido con su porcentaje:
+   - Útil (explicar, resolver, informar): 40 %
+   - Territorio (calle, vecinos, recorridos): 25 %
+   - Postura (opinión clara sobre algo que se discute): 20 %
+   - Persona (quién soy, mi historia): 15 %
+2. 12 ideas de video repartidas en esos pilares. Para cada una: título, pilar, formato, a cuál de los 3 perfiles le habla y por qué alguien se la mandaría a otra persona.
+3. La palabra o frase que debo repetir en todos mis videos para que me recuerden.
+
+Reglas: lenguaje ciudadano, sin siglas, sin ataques personales a nadie. Lo digital acompaña el trabajo en territorio, no lo sustituye.
+
+[pega aquí los videos que funcionaron: cuenta, gancho, tema, vistas]</pre><button onclick="cp('k05',this)">Copiar prompt</button></div>
+<div class="p c"><div class="num">06</div><h3>Ganchos</h3><div class="meta">Gemini o Claude · 10 min</div>
+<pre id="k06">Para mi idea de video "[título]", escríbeme 10 ganchos distintos para los primeros 3 segundos.
+
+Para cada gancho dame 3 partes:
+- Lo que se ve en el primer cuadro (persona, lugar u objeto concreto).
+- La primera frase que digo (sin saludar, sin presentarme, directo al tema).
+- El texto en pantalla: máximo 8 palabras, sin siglas, que complemente la frase, no que la repita.
+
+Usa una fórmula distinta en cada uno: pérdida, error común, lo que nadie dice, número, contraste, pregunta directa, persona con nombre, mito o realidad, antes y después, identidad local.
+Al final dime cuáles 3 detendrían más a [perfil del prompt 3] y por qué.</pre><button onclick="cp('k06',this)">Copiar prompt</button></div>
+<div class="p m"><div class="num">07</div><h3>Guion de 60 segundos</h3><div class="meta">Gemini o Claude · 15 min</div>
+<pre id="k07">Escribe el guion de mi video con el gancho "[gancho elegido]". Máximo 150 palabras (60 segundos hablados), en mi voz: [describe cómo hablas: formal, cercano, con humor, norteño, etc.].
+
+Estructura:
+1. Gancho (0-3 s)
+2. Contexto: por qué importa ahora y a quién le afecta (3-10 s)
+3. Desarrollo: 2 o 3 puntos, cada uno con un ejemplo concreto (dato, persona o lugar) (10-35 s)
+4. Giro: lo que la gente no esperaba (35-45 s)
+5. Qué puede hacer la persona con esto hoy (45-55 s)
+6. Una sola llamada a la acción (55-60 s)
+
+Al lado de cada frase sugiere qué imagen o toma de apoyo (B-roll) debe verse. Frases cortas, fáciles de decir en voz alta.</pre><button onclick="cp('k07',this)">Copiar prompt</button><p class="tip">🎙️ Léelo en voz alta con cronómetro. Si pasa de 60 s, recorta frases, no ejemplos.</p></div>
+<div class="p y"><div class="num">08</div><h3>Texto de la publicación</h3><div class="meta">Gemini o Claude · 5 min</div>
+<pre id="k08">Escribe el texto (caption) para publicar mi video en Instagram y TikTok:
+
+- Primera línea: la única llamada a la acción (comenta una palabra, guarda o mándaselo a alguien).
+- 2 o 3 líneas que incluyan las palabras que la gente buscaría (mi ciudad, el tema, el trámite).
+- Máximo 5 hashtags, 2 de ellos locales.
+- Sin emojis de más y sin repetir lo que ya dice el video.
+
+Guion del video: [pégalo aquí]</pre><button onclick="cp('k08',this)">Copiar prompt</button></div>
+
+</div></section>
+
+<section id="edicion"><div class="wrap">
+ <span class="tag m">Edición · Edits o CapCut (gratis)</span>
+ <h2>7 pasos para editar</h2>
+ <div class="ed">
+  <div><b>1</b><h4>Importa</h4><p>Tu mejor toma + tus tomas de apoyo.</p></div>
+  <div><b>2</b><h4>Corta el aire</h4><p>Fuera silencios. Arranca en la primera palabra.</p></div>
+  <div><b>3</b><h4>Subtítulos</h4><p>Automáticos, grandes, centrados. Revisa ortografía.</p></div>
+  <div><b>4</b><h4>Texto del gancho</h4><p>Arriba, máx. 8 palabras, primeros 3 s.</p></div>
+  <div><b>5</b><h4>Tomas de apoyo</h4><p>Si dices "calle", se ve la calle. Cambio cada 2–3 s.</p></div>
+  <div><b>6</b><h4>Zoom</h4><p>Uno suave en la frase más importante.</p></div>
+  <div><b>7</b><h4>Portada</h4><p>Tu cara + 3 a 5 palabras.</p></div>
+  <div style="border-top-color:var(--yel)"><b style="color:var(--yel)">✓</b><h4>Antes de exportar</h4><p>¿Se entiende sin audio? ¿Un solo CTA? Exporta en 1080p.</p></div>
+ </div>
+</div></section>
+
+<section id="metricas"><div class="wrap">
+ <span class="tag c">Después de publicar</span>
+ <h2>Lee tu video y decide el siguiente</h2>
+ <p class="sub">Toma captura de las estadísticas a las 48 horas y a los 7 días, y compártelas en el grupo del taller.</p>
+ <table>
+  <tr><th>Lo que ves</th><th>Qué falló</th><th>Qué cambias</th></tr>
+  <tr><td>Se van antes de los 3 s</td><td><b>El gancho</b></td><td>Otra fórmula de gancho, mismo tema. Persona u objeto en el primer cuadro.</td></tr>
+  <tr><td>Se quedan, pero abandonan a la mitad</td><td><b>El desarrollo</b></td><td>Menos palabras, más tomas de apoyo, ejemplos más concretos.</td></tr>
+  <tr><td>Muchas vistas, pocos envíos</td><td><b>El ángulo</b></td><td>¿A quién se lo mandaría alguien? Hazlo para esa persona.</td></tr>
+  <tr><td>Muchos envíos, pocos seguidores</td><td><b>La identidad</b></td><td>Repite tu frase y tu tema en cada video.</td></tr>
+  <tr><td>Funcionó</td><td>Nada</td><td><b>Haz la parte 2</b> ya. Mismo tema, otro ángulo.</td></tr>
+ </table>
+</div></section>
+
+
+
+
+
+<!--INV-START--><section id="investigacion"><div class="wrap">
+ <span class="tag y">Investigación en vivo · TikTok</span>
+ <h2>Lo que ya funciona en 8 temas</h2>
+ <p class="sub">Buscamos cada palabra en TikTok (pestaña Videos) y ordenamos por vistas. Aquí van los videos útiles para comunicación pública, con todo lo que medimos. <b>⭐ = hizo 3 veces o más sus seguidores:</b> el tema jaló solo, no la fama de la cuenta.</p>
+ <div class="invsum">
+  <a href="#inv-lluvias"><b>21</b><span>con 1 M+</span><em>lluvias</em><small>36 de 71 con 100 K+</small></a>
+  <a href="#inv-baches"><b>19</b><span>con 1 M+</span><em>baches</em><small>49 de 72 con 100 K+</small></a>
+  <a href="#inv-inundaciones"><b>28</b><span>con 1 M+</span><em>inundaciones</em><small>60 de 92 con 100 K+</small></a>
+  <a href="#inv-apagones"><b>15</b><span>con 1 M+</span><em>apagones</em><small>38 de 71 con 100 K+</small></a>
+  <a href="#inv-corrupción"><b>25</b><span>con 1 M+</span><em>corrupción</em><small>40 de 72 con 100 K+</small></a>
+  <a href="#inv-entrevistas-calle"><b>49</b><span>con 1 M+</span><em>entrevistas calle</em><small>65 de 72 con 100 K+</small></a>
+  <a href="#inv-seguridad"><b>23</b><span>con 1 M+</span><em>seguridad</em><small>49 de 72 con 100 K+</small></a>
+  <a href="#inv-agua"><b>12</b><span>con 1 M+</span><em>agua</em><small>35 de 72 con 100 K+</small></a>
+ </div>
+ <p class="invfecha">Búsqueda del 17 de diciembre de 2026 · 594 videos revisados · cifras al momento de la búsqueda.</p>
+ <details class="inv" id="inv-lluvias" open><summary><span class="ik">01</span> lluvias <small>8 videos</small></summary>
+  <p class="invnota">Comparte muchos videos con «inundaciones». Funciona lo que graba un vecino desde su casa.</p>
+  <div class="tw"><table class="invt"><tr><th>#</th><th>Video</th><th>Vistas</th><th>Likes</th><th>Coment.</th><th>Compart.</th><th>Guard.</th><th>Dur.</th><th>Fecha</th><th>Veces sus seguidores</th><th>Interacción</th></tr>
+   <tr><td>1</td><td class="vid"><a href="https://www.tiktok.com/@el.rey.mixteco/video/7393391303721045253" target="_blank" rel="noopener">@el.rey.mixteco ↗</a><span>Recuerdo de las lluvias en Valle de Chalco, grabado por un vecino</span></td><td class="big">26.9 M</td><td>2.3 M</td><td>14 K</td><td>267 K</td><td>205 K</td><td>28 s</td><td class="nw">19 jul 2024</td><td>⭐ 1,067×<br><small>25 K seg.</small></td><td>10.4 %</td></tr>
+   <tr><td>2</td><td class="vid"><a href="https://www.tiktok.com/@metropolesoficial/video/7597411881409580296" target="_blank" rel="noopener">@metropolesoficial ↗</a><span>Mujer arrastrada por la corriente en São Paulo (medio brasileño)</span></td><td class="big">11.9 M</td><td>92 K</td><td>1 K</td><td>9 K</td><td>7 K</td><td>12 s</td><td class="nw">20 ene 2026</td><td>0.6×<br><small>18.6 M seg.</small></td><td>0.9 %</td></tr>
+   <tr><td>3</td><td class="vid"><a href="https://www.tiktok.com/@radio_formula/video/7694484296647642388" target="_blank" rel="noopener">@radio_formula ↗</a><span>Salieron a jugar bajo la lluvia y terminaron empapados (tono de humor)</span></td><td class="big">9.7 M</td><td>154 K</td><td>693</td><td>6 K</td><td>6 K</td><td>12 s</td><td class="nw">8 oct 2026</td><td>1.4×<br><small>6.8 M seg.</small></td><td>1.7 %</td></tr>
+   <tr><td>4</td><td class="vid"><a href="https://www.tiktok.com/@latinus_us/video/7646659849861827861" target="_blank" rel="noopener">@latinus_us ↗</a><span>Tormenta inunda la alcaldía Cuajimalpa, CDMX</span></td><td class="big">4.8 M</td><td>127 K</td><td>1 K</td><td>11 K</td><td>6 K</td><td>14 s</td><td class="nw">1 jun 2026</td><td>0.2×<br><small>26.1 M seg.</small></td><td>3.0 %</td></tr>
+   <tr><td>5</td><td class="vid"><a href="https://www.tiktok.com/@ncymel02/video/7674878602025962770" target="_blank" rel="noopener">@ncymel02 ↗</a><span>«La lluvia hoy se loqueó»: calle inundada grabada desde casa</span></td><td class="big">4 M</td><td>384 K</td><td>2 K</td><td>83 K</td><td>23 K</td><td>15 s</td><td class="nw">17 ago 2026</td><td>⭐ 901×<br><small>4 K seg.</small></td><td>12.3 %</td></tr>
+   <tr><td>6</td><td class="vid"><a href="https://www.tiktok.com/@radio_formula/video/7662112787367349522" target="_blank" rel="noopener">@radio_formula ↗</a><span>Así entró la «tormenta negra» a la CDMX</span></td><td class="big">2.9 M</td><td>114 K</td><td>817</td><td>17 K</td><td>12 K</td><td>22 s</td><td class="nw">13 jul 2026</td><td>0.4×<br><small>6.8 M seg.</small></td><td>5.0 %</td></tr>
+   <tr><td>7</td><td class="vid"><a href="https://www.tiktok.com/@foxweather/video/7703665339053116685" target="_blank" rel="noopener">@foxweather ↗</a><span>Calles de Palm Bay, Florida, bajo el agua</span></td><td class="big">1.8 M</td><td>119 K</td><td>2 K</td><td>10 K</td><td>7 K</td><td>7 s</td><td class="nw">2 nov 2026</td><td>0.6×<br><small>2.8 M seg.</small></td><td>7.6 %</td></tr>
+   <tr><td>8</td><td class="vid"><a href="https://www.tiktok.com/@cristyarangure_56835743/video/7677027945319238932" target="_blank" rel="noopener">@cristyarangure_56835743 ↗</a><span>Lluvia colapsa entradas y salidas de Tlajomulco; autos varados</span></td><td class="big">1.1 M</td><td>16 K</td><td>223</td><td>5 K</td><td>1 K</td><td>5 s</td><td class="nw">22 ago 2026</td><td>⭐ 67×<br><small>16 K seg.</small></td><td>2.0 %</td></tr>
+  </table></div></details>
+ <details class="inv" id="inv-baches"><summary><span class="ik">02</span> baches <small>12 videos</small></summary>
+  <div class="tw"><table class="invt"><tr><th>#</th><th>Video</th><th>Vistas</th><th>Likes</th><th>Coment.</th><th>Compart.</th><th>Guard.</th><th>Dur.</th><th>Fecha</th><th>Veces sus seguidores</th><th>Interacción</th></tr>
+   <tr><td>1</td><td class="vid"><a href="https://www.tiktok.com/@manuelcantunl/video/7641423182729153810" target="_blank" rel="noopener">@manuelcantunl ↗</a><span>«Me tumbaron un bache… por cada uno les tapo 20 más»: ciudadano que tapa baches</span></td><td class="big">45.8 M</td><td>4.8 M</td><td>10 K</td><td>56 K</td><td>217 K</td><td>198 s</td><td class="nw">18 may 2026</td><td>⭐ 15×<br><small>3.1 M seg.</small></td><td>11.1 %</td></tr>
+   <tr><td>2</td><td class="vid"><a href="https://www.tiktok.com/@guillermosegurareportero/video/7524909365850049799" target="_blank" rel="noopener">@guillermosegurareportero ↗</a><span>Bache provoca accidente y daña decenas de autos en Álvaro Obregón</span></td><td class="big">18 M</td><td>696 K</td><td>7 K</td><td>59 K</td><td>37 K</td><td>103 s</td><td class="nw">8 jul 2025</td><td>⭐ 126×<br><small>143 K seg.</small></td><td>4.4 %</td></tr>
+   <tr><td>3</td><td class="vid"><a href="https://www.tiktok.com/@manuelcantunl/video/7637824795891223816" target="_blank" rel="noopener">@manuelcantunl ↗</a><span>«Este bache no se miraba de 15 cm de profundidad»: lo repara en cámara</span></td><td class="big">17.9 M</td><td>1.4 M</td><td>9 K</td><td>28 K</td><td>76 K</td><td>228 s</td><td class="nw">9 may 2026</td><td>⭐ 5.8×<br><small>3.1 M seg.</small></td><td>8.5 %</td></tr>
+   <tr><td>4</td><td class="vid"><a href="https://www.tiktok.com/@albertoalejandroe2/video/7540088751788248340" target="_blank" rel="noopener">@albertoalejandroe2 ↗</a><span>Queja directa al gobierno por los baches de Naucalpan</span></td><td class="big">8.5 M</td><td>550 K</td><td>689</td><td>36 K</td><td>20 K</td><td>23 s</td><td class="nw">18 ago 2025</td><td>⭐ 3,011×<br><small>3 K seg.</small></td><td>7.1 %</td></tr>
+   <tr><td>5</td><td class="vid"><a href="https://www.tiktok.com/@aztecanoticias/video/7522967290019646726" target="_blank" rel="noopener">@aztecanoticias ↗</a><span>Tapar baches sin permiso en Morelia puede ser ilegal</span></td><td class="big">7.9 M</td><td>422 K</td><td>10 K</td><td>22 K</td><td>25 K</td><td>73 s</td><td class="nw">3 jul 2025</td><td>0.4×<br><small>19.1 M seg.</small></td><td>6.1 %</td></tr>
+   <tr><td>6</td><td class="vid"><a href="https://www.tiktok.com/@lapolvadera_show/video/7557110883642625287" target="_blank" rel="noopener">@lapolvadera_show ↗</a><span>Sketch de humor sobre carreteras con baches</span></td><td class="big">6.8 M</td><td>282 K</td><td>2 K</td><td>27 K</td><td>19 K</td><td>120 s</td><td class="nw">3 oct 2025</td><td>2.6×<br><small>2.6 M seg.</small></td><td>4.9 %</td></tr>
+   <tr><td>7</td><td class="vid"><a href="https://www.tiktok.com/@aztecanoticias/video/7548123918347816248" target="_blank" rel="noopener">@aztecanoticias ↗</a><span>«Lotería del bache»: cada bache como carta de lotería</span></td><td class="big">6.1 M</td><td>444 K</td><td>5 K</td><td>62 K</td><td>31 K</td><td>87 s</td><td class="nw">9 sep 2025</td><td>0.3×<br><small>19.1 M seg.</small></td><td>8.9 %</td></tr>
+   <tr><td>8</td><td class="vid"><a href="https://www.tiktok.com/@jlm206/video/7689882226799987989" target="_blank" rel="noopener">@jlm206 ↗</a><span>Bache en Baja California provoca varios accidentes</span></td><td class="big">1.6 M</td><td>56 K</td><td>551</td><td>3 K</td><td>3 K</td><td>68 s</td><td class="nw">26 sep 2026</td><td>⭐ 321×<br><small>5 K seg.</small></td><td>3.9 %</td></tr>
+   <tr><td>9</td><td class="vid"><a href="https://www.tiktok.com/@cinthyach00oficial/video/7647899248083668244" target="_blank" rel="noopener">@cinthyach00oficial ↗</a><span>Política tapando baches con vecinos: «hay cosas que ya no deberían ser normales»</span></td><td class="big">1.3 M</td><td>84 K</td><td>2 K</td><td>5 K</td><td>8 K</td><td>147 s</td><td class="nw">5 jun 2026</td><td>1.3×<br><small>1 M seg.</small></td><td>7.6 %</td></tr>
+   <tr><td>10</td><td class="vid"><a href="https://www.tiktok.com/@adnnoticiasmx/video/7705224110510476564" target="_blank" rel="noopener">@adnnoticiasmx ↗</a><span>Vecinos de Navojoa «meten» a un hombre en un bache para exhibir las calles</span></td><td class="big">747 K</td><td>61 K</td><td>490</td><td>7 K</td><td>4 K</td><td>41 s</td><td class="nw">6 nov 2026</td><td>0.1×<br><small>6.2 M seg.</small></td><td>9.6 %</td></tr>
+   <tr><td>11</td><td class="vid"><a href="https://www.tiktok.com/@n.mas/video/7518826205974433080" target="_blank" rel="noopener">@n.mas ↗</a><span>¿El gobierno paga si tu auto cae en un bache? Recorrido por el Edomex</span></td><td class="big">740 K</td><td>58 K</td><td>3 K</td><td>7 K</td><td>5 K</td><td>212 s</td><td class="nw">22 jun 2025</td><td>0.1×<br><small>7.1 M seg.</small></td><td>9.8 %</td></tr>
+   <tr><td>12</td><td class="vid"><a href="https://www.tiktok.com/@eltestigomexiquense/video/7718906784487836949" target="_blank" rel="noopener">@eltestigomexiquense ↗</a><span>«¿$35,000 por caer en un bache?»: cómo cobrarlo, parte 5 de una serie</span></td><td class="big">302 K</td><td>21 K</td><td>262</td><td>7 K</td><td>8 K</td><td>152 s</td><td class="nw">13 dic 2026</td><td>⭐ 12×<br><small>25 K seg.</small></td><td>12.3 %</td></tr>
+  </table></div></details>
+ <details class="inv" id="inv-inundaciones"><summary><span class="ik">03</span> inundaciones <small>11 videos</small></summary>
+  <div class="tw"><table class="invt"><tr><th>#</th><th>Video</th><th>Vistas</th><th>Likes</th><th>Coment.</th><th>Compart.</th><th>Guard.</th><th>Dur.</th><th>Fecha</th><th>Veces sus seguidores</th><th>Interacción</th></tr>
+   <tr><td>1</td><td class="vid"><a href="https://www.tiktok.com/@elheraldodemexico/video/7625040839625952520" target="_blank" rel="noopener">@elheraldodemexico ↗</a><span>Inundaciones en Medellín durante el Viernes Santo</span></td><td class="big">41.5 M</td><td>1.5 M</td><td>19 K</td><td>41 K</td><td>59 K</td><td>88 s</td><td class="nw">4 abr 2026</td><td>⭐ 3.8×<br><small>11 M seg.</small></td><td>3.9 %</td></tr>
+   <tr><td>2</td><td class="vid"><a href="https://www.tiktok.com/@elheraldopodcast/video/7667363983824817429" target="_blank" rel="noopener">@elheraldopodcast ↗</a><span>Casa que se salvó de la inundación gracias a su puerta de herrería</span></td><td class="big">35.2 M</td><td>2.4 M</td><td>25 K</td><td>156 K</td><td>124 K</td><td>16 s</td><td class="nw">27 jul 2026</td><td>⭐ 27×<br><small>1.3 M seg.</small></td><td>7.7 %</td></tr>
+   <tr><td>3</td><td class="vid"><a href="https://www.tiktok.com/@vjdvideos0/video/7616549701701176597" target="_blank" rel="noopener">@vjdvideos0 ↗</a><span>Inundados en Babahoyo, Ecuador, grabado por un vecino</span></td><td class="big">16.2 M</td><td>1.1 M</td><td>9 K</td><td>460 K</td><td>57 K</td><td>12 s</td><td class="nw">12 mar 2026</td><td>⭐ 2,857×<br><small>6 K seg.</small></td><td>10.0 %</td></tr>
+   <tr><td>4</td><td class="vid"><a href="https://www.tiktok.com/@kokyag1/video/7338867910573657350" target="_blank" rel="noopener">@kokyag1 ↗</a><span>Humor: perros durante la inundación en Chone, Ecuador</span></td><td class="big">14 M</td><td>2.5 M</td><td>7 K</td><td>52 K</td><td>212 K</td><td>14 s</td><td class="nw">23 feb 2024</td><td>⭐ 214×<br><small>65 K seg.</small></td><td>19.8 %</td></tr>
+   <tr><td>5</td><td class="vid"><a href="https://www.tiktok.com/@fernandacano270/video/7521910592999935252" target="_blank" rel="noopener">@fernandacano270 ↗</a><span>Auto arrastrado en San Luis Potosí</span></td><td class="big">8.1 M</td><td>293 K</td><td>5 K</td><td>70 K</td><td>15 K</td><td>85 s</td><td class="nw">30 jun 2025</td><td>⭐ 2,791×<br><small>3 K seg.</small></td><td>4.7 %</td></tr>
+   <tr><td>6</td><td class="vid"><a href="https://www.tiktok.com/@n.mas/video/7644796351561075989" target="_blank" rel="noopener">@n.mas ↗</a><span>Dueña rompe la pared para sacar el agua de su casa en Tuxtla</span></td><td class="big">3.8 M</td><td>148 K</td><td>1 K</td><td>8 K</td><td>6 K</td><td>22 s</td><td class="nw">27 may 2026</td><td>0.5×<br><small>7.1 M seg.</small></td><td>4.3 %</td></tr>
+   <tr><td>7</td><td class="vid"><a href="https://www.tiktok.com/@mirandamiller1207/video/7559844343863971079" target="_blank" rel="noopener">@mirandamiller1207 ↗</a><span>«Poza Rica necesita tu ayuda»: llamado vecinal</span></td><td class="big">2.6 M</td><td>131 K</td><td>3 K</td><td>16 K</td><td>6 K</td><td>17 s</td><td class="nw">11 oct 2025</td><td>⭐ 1,591×<br><small>2 K seg.</small></td><td>6.0 %</td></tr>
+   <tr><td>8</td><td class="vid"><a href="https://www.tiktok.com/@aztecanoticias/video/7715276035465645319" target="_blank" rel="noopener">@aztecanoticias ↗</a><span>Tijuana: auto avienta una ola de agua a una pareja con las ventanas abajo</span></td><td class="big">2.1 M</td><td>60 K</td><td>984</td><td>2 K</td><td>3 K</td><td>10 s</td><td class="nw">3 dic 2026</td><td>0.1×<br><small>19.1 M seg.</small></td><td>3.2 %</td></tr>
+   <tr><td>9</td><td class="vid"><a href="https://www.tiktok.com/@radio_formula/video/7715215101036350728" target="_blank" rel="noopener">@radio_formula ↗</a><span>Tijuana: colapsa el drenaje y el agua sale por el baño</span></td><td class="big">1.9 M</td><td>41 K</td><td>1 K</td><td>31 K</td><td>3 K</td><td>15 s</td><td class="nw">3 dic 2026</td><td>0.3×<br><small>6.8 M seg.</small></td><td>4.0 %</td></tr>
+   <tr><td>10</td><td class="vid"><a href="https://www.tiktok.com/@pink.ice551/video/7650499050256469266" target="_blank" rel="noopener">@pink.ice551 ↗</a><span>«¿Ya implementamos el DiDi lancha?»: humor vecinal en Chalco</span></td><td class="big">970 K</td><td>240 K</td><td>303</td><td>68 K</td><td>8 K</td><td>13 s</td><td class="nw">12 jun 2026</td><td>⭐ 187×<br><small>5 K seg.</small></td><td>32.6 %</td></tr>
+   <tr><td>11</td><td class="vid"><a href="https://www.tiktok.com/@selenecerv/video/7695294419255299346" target="_blank" rel="noopener">@selenecerv ↗</a><span>«Mi ciudad se inunda»: Ensenada grabado por una vecina</span></td><td class="big">395 K</td><td>26 K</td><td>335</td><td>11 K</td><td>2 K</td><td>11 s</td><td class="nw">11 oct 2026</td><td>⭐ 620×<br><small>637 seg.</small></td><td>9.9 %</td></tr>
+  </table></div></details>
+ <details class="inv" id="inv-apagones"><summary><span class="ik">04</span> apagones <small>10 videos</small></summary>
+  <div class="tw"><table class="invt"><tr><th>#</th><th>Video</th><th>Vistas</th><th>Likes</th><th>Coment.</th><th>Compart.</th><th>Guard.</th><th>Dur.</th><th>Fecha</th><th>Veces sus seguidores</th><th>Interacción</th></tr>
+   <tr><td>1</td><td class="vid"><a href="https://www.tiktok.com/@vxlria_vxo/video/7633671167211097365" target="_blank" rel="noopener">@vxlria_vxo ↗</a><span>«España sin luz core»: estética del apagón en España</span></td><td class="big">30.5 M</td><td>4.6 M</td><td>33 K</td><td>1.3 M</td><td>245 K</td><td>40 s</td><td class="nw">27 abr 2026</td><td>⭐ 630×<br><small>48 K seg.</small></td><td>20.3 %</td></tr>
+   <tr><td>2</td><td class="vid"><a href="https://www.tiktok.com/@mevalemova/video/7498460929370164485" target="_blank" rel="noopener">@mevalemova ↗</a><span>Vuelve la luz a Madrid después de muchas horas</span></td><td class="big">13 M</td><td>1.6 M</td><td>17 K</td><td>65 K</td><td>103 K</td><td>16 s</td><td class="nw">28 abr 2025</td><td>⭐ 2,358×<br><small>6 K seg.</small></td><td>13.7 %</td></tr>
+   <tr><td>3</td><td class="vid"><a href="https://www.tiktok.com/@elespanolcom/video/7498625908752796950" target="_blank" rel="noopener">@elespanolcom ↗</a><span>Gente reunida alrededor de un radio para oír al presidente durante el apagón</span></td><td class="big">10.3 M</td><td>578 K</td><td>21 K</td><td>31 K</td><td>30 K</td><td>41 s</td><td class="nw">29 abr 2025</td><td>1.9×<br><small>5.3 M seg.</small></td><td>6.4 %</td></tr>
+   <tr><td>4</td><td class="vid"><a href="https://www.tiktok.com/@latinus_us/video/7639614882177977620" target="_blank" rel="noopener">@latinus_us ↗</a><span>Se va la luz en plena conferencia de Marina del Pilar mientras minimizaban los apagones</span></td><td class="big">4.8 M</td><td>473 K</td><td>7 K</td><td>22 K</td><td>24 K</td><td>69 s</td><td class="nw">13 may 2026</td><td>0.2×<br><small>26.1 M seg.</small></td><td>11.0 %</td></tr>
+   <tr><td>5</td><td class="vid"><a href="https://www.tiktok.com/@aztecanoticias/video/7708642226833788168" target="_blank" rel="noopener">@aztecanoticias ↗</a><span>¿Apagón mundial de 72 horas? Desmienten el rumor de Los Simpson</span></td><td class="big">4.4 M</td><td>268 K</td><td>2 K</td><td>34 K</td><td>23 K</td><td>96 s</td><td class="nw">15 nov 2026</td><td>0.2×<br><small>19.1 M seg.</small></td><td>7.4 %</td></tr>
+   <tr><td>6</td><td class="vid"><a href="https://www.tiktok.com/@latinus_us/video/7655193656080534804" target="_blank" rel="noopener">@latinus_us ↗</a><span>Sheinbaum: los cortes son fallas de distribución, no de generación</span></td><td class="big">2.3 M</td><td>—</td><td>—</td><td>—</td><td>21 K</td><td>96 s</td><td class="nw">24 jun 2026</td><td>0.1×<br><small>26.1 M seg.</small></td><td>—</td></tr>
+   <tr><td>7</td><td class="vid"><a href="https://www.tiktok.com/@n.mas/video/7366486261130890502" target="_blank" rel="noopener">@n.mas ↗</a><span>Apagones en al menos 10 estados del país</span></td><td class="big">1.2 M</td><td>68 K</td><td>2 K</td><td>12 K</td><td>6 K</td><td>48 s</td><td class="nw">7 may 2024</td><td>0.2×<br><small>7.1 M seg.</small></td><td>7.4 %</td></tr>
+   <tr><td>8</td><td class="vid"><a href="https://www.tiktok.com/@explicadorapido/video/7706921551886552342" target="_blank" rel="noopener">@explicadorapido ↗</a><span>¿Qué hacer si hay un apagón general? Lo que necesitas para 3 días</span></td><td class="big">1.1 M</td><td>54 K</td><td>441</td><td>25 K</td><td>9 K</td><td>39 s</td><td class="nw">11 nov 2026</td><td>⭐ 32×<br><small>34 K seg.</small></td><td>8.1 %</td></tr>
+   <tr><td>9</td><td class="vid"><a href="https://www.tiktok.com/@latinus_us/video/7637185968763735317" target="_blank" rel="noopener">@latinus_us ↗</a><span>Apagones en Mérida con 45 grados de calor</span></td><td class="big">487 K</td><td>32 K</td><td>894</td><td>3 K</td><td>2 K</td><td>75 s</td><td class="nw">7 may 2026</td><td>0.0×<br><small>26.1 M seg.</small></td><td>7.8 %</td></tr>
+   <tr><td>10</td><td class="vid"><a href="https://www.tiktok.com/@coniemv/video/7554550966159232274" target="_blank" rel="noopener">@coniemv ↗</a><span>Humor: así imaginó que trabaja la CFE tras el apagón en la península</span></td><td class="big">276 K</td><td>49 K</td><td>227</td><td>14 K</td><td>4 K</td><td>17 s</td><td class="nw">26 sep 2025</td><td>⭐ 122×<br><small>2 K seg.</small></td><td>24.1 %</td></tr>
+  </table></div></details>
+ <details class="inv" id="inv-corrupción"><summary><span class="ik">05</span> corrupción <small>12 videos</small></summary>
+  <div class="tw"><table class="invt"><tr><th>#</th><th>Video</th><th>Vistas</th><th>Likes</th><th>Coment.</th><th>Compart.</th><th>Guard.</th><th>Dur.</th><th>Fecha</th><th>Veces sus seguidores</th><th>Interacción</th></tr>
+   <tr><td>1</td><td class="vid"><a href="https://www.tiktok.com/@aztecanoticias/video/7592993762033339660" target="_blank" rel="noopener">@aztecanoticias ↗</a><span>Captan a un policía extorsionando en Naucalpan</span></td><td class="big">18 M</td><td>1.3 M</td><td>28 K</td><td>105 K</td><td>98 K</td><td>234 s</td><td class="nw">8 ene 2026</td><td>0.9×<br><small>19.1 M seg.</small></td><td>8.5 %</td></tr>
+   <tr><td>2</td><td class="vid"><a href="https://www.tiktok.com/@latinus_us/video/7691913962409037077" target="_blank" rel="noopener">@latinus_us ↗</a><span>Reaparece López Obrador y habla de corrupción, dinero y poder</span></td><td class="big">16.1 M</td><td>2.4 M</td><td>33 K</td><td>120 K</td><td>175 K</td><td>388 s</td><td class="nw">1 oct 2026</td><td>0.6×<br><small>26.1 M seg.</small></td><td>16.9 %</td></tr>
+   <tr><td>3</td><td class="vid"><a href="https://www.tiktok.com/@latinus_us/video/7644432332916608276" target="_blank" rel="noopener">@latinus_us ↗</a><span>Críticas a Sheinbaum por corrupción, inseguridad y obras</span></td><td class="big">15.5 M</td><td>2 M</td><td>22 K</td><td>82 K</td><td>117 K</td><td>148 s</td><td class="nw">26 may 2026</td><td>0.6×<br><small>26.1 M seg.</small></td><td>14.3 %</td></tr>
+   <tr><td>4</td><td class="vid"><a href="https://www.tiktok.com/@byronrodriguezp/video/7477787219764301111" target="_blank" rel="noopener">@byronrodriguezp ↗</a><span>Diputado expone 3 casos de corrupción en el Congreso de Guatemala</span></td><td class="big">3.3 M</td><td>201 K</td><td>3 K</td><td>10 K</td><td>21 K</td><td>185 s</td><td class="nw">3 mar 2025</td><td>⭐ 16×<br><small>206 K seg.</small></td><td>7.1 %</td></tr>
+   <tr><td>5</td><td class="vid"><a href="https://www.tiktok.com/@latinus_us/video/7706023201695862024" target="_blank" rel="noopener">@latinus_us ↗</a><span>Noroña discute con un ciudadano en una gira en Zamora</span></td><td class="big">2.7 M</td><td>351 K</td><td>4 K</td><td>14 K</td><td>24 K</td><td>13 s</td><td class="nw">8 nov 2026</td><td>0.1×<br><small>26.1 M seg.</small></td><td>14.6 %</td></tr>
+   <tr><td>6</td><td class="vid"><a href="https://www.tiktok.com/@aztecanoticias/video/7601215830541470984" target="_blank" rel="noopener">@aztecanoticias ↗</a><span>Mercado negro de actas en el Registro Civil</span></td><td class="big">1.9 M</td><td>94 K</td><td>3 K</td><td>15 K</td><td>8 K</td><td>115 s</td><td class="nw">30 ene 2026</td><td>0.1×<br><small>19.1 M seg.</small></td><td>6.3 %</td></tr>
+   <tr><td>7</td><td class="vid"><a href="https://www.tiktok.com/@dr.omnisciente/video/7685158545104456980" target="_blank" rel="noopener">@dr.omnisciente ↗</a><span>«¿No puede haber gobierno rico con pueblo pobre?»: análisis de creador</span></td><td class="big">1.7 M</td><td>350 K</td><td>3 K</td><td>10 K</td><td>28 K</td><td>179 s</td><td class="nw">13 sep 2026</td><td>2.0×<br><small>839 K seg.</small></td><td>23.0 %</td></tr>
+   <tr><td>8</td><td class="vid"><a href="https://www.tiktok.com/@alexpolitics/video/7596104256822742280" target="_blank" rel="noopener">@alexpolitics ↗</a><span>Mensaje de defensa de la nación (cuenta afín a Morena)</span></td><td class="big">1.6 M</td><td>249 K</td><td>2 K</td><td>19 K</td><td>24 K</td><td>72 s</td><td class="nw">16 ene 2026</td><td>⭐ 4.8×<br><small>333 K seg.</small></td><td>18.3 %</td></tr>
+   <tr><td>9</td><td class="vid"><a href="https://www.tiktok.com/@latinus_us/video/7665516944077901063" target="_blank" rel="noopener">@latinus_us ↗</a><span>Presuntos policías intentan extorsionar a una familia en Coahuila</span></td><td class="big">1.5 M</td><td>147 K</td><td>2 K</td><td>9 K</td><td>10 K</td><td>51 s</td><td class="nw">22 jul 2026</td><td>0.1×<br><small>26.1 M seg.</small></td><td>11.2 %</td></tr>
+   <tr><td>10</td><td class="vid"><a href="https://www.tiktok.com/@salvadorbukele/video/7550440494086606085" target="_blank" rel="noopener">@salvadorbukele ↗</a><span>Bukele promete luchar contra la corrupción</span></td><td class="big">1.1 M</td><td>148 K</td><td>5 K</td><td>14 K</td><td>15 K</td><td>57 s</td><td class="nw">15 sep 2025</td><td>⭐ 3.9×<br><small>281 K seg.</small></td><td>16.5 %</td></tr>
+   <tr><td>11</td><td class="vid"><a href="https://www.tiktok.com/@ejecentral/video/7628822232571170068" target="_blank" rel="noopener">@ejecentral ↗</a><span>Municipio de León contrata a una empresa ligada a una funcionaria</span></td><td class="big">983 K</td><td>111 K</td><td>2 K</td><td>10 K</td><td>8 K</td><td>241 s</td><td class="nw">14 abr 2026</td><td>0.3×<br><small>3.3 M seg.</small></td><td>13.3 %</td></tr>
+   <tr><td>12</td><td class="vid"><a href="https://www.tiktok.com/@marcushalevb/video/7677651771027688725" target="_blank" rel="noopener">@marcushalevb ↗</a><span>Maquiavelo: «algunos no odian la corrupción, odian no beneficiarse»</span></td><td class="big">621 K</td><td>56 K</td><td>962</td><td>20 K</td><td>11 K</td><td>59 s</td><td class="nw">24 ago 2026</td><td>⭐ 7.2×<br><small>86 K seg.</small></td><td>14.0 %</td></tr>
+  </table></div></details>
+ <details class="inv" id="inv-entrevistas-calle"><summary><span class="ik">06</span> entrevistas calle <small>11 videos</small></summary>
+  <p class="invnota">La palabra más fuerte: 49 de 72 videos pasan el millón. Casi todo es trivia y humor; casi nadie la usa para temas públicos.</p>
+  <div class="tw"><table class="invt"><tr><th>#</th><th>Video</th><th>Vistas</th><th>Likes</th><th>Coment.</th><th>Compart.</th><th>Guard.</th><th>Dur.</th><th>Fecha</th><th>Veces sus seguidores</th><th>Interacción</th></tr>
+   <tr><td>1</td><td class="vid"><a href="https://www.tiktok.com/@tresparallevar/video/7596016017579445512" target="_blank" rel="noopener">@tresparallevar ↗</a><span>«¿Tú qué harías?»: dilema rápido a desconocidos</span></td><td class="big">43.6 M</td><td>4.4 M</td><td>29 K</td><td>1.9 M</td><td>365 K</td><td>21 s</td><td class="nw">16 ene 2026</td><td>⭐ 34×<br><small>1.3 M seg.</small></td><td>15.4 %</td></tr>
+   <tr><td>2</td><td class="vid"><a href="https://www.tiktok.com/@alex_larra/video/7324470933928873221" target="_blank" rel="noopener">@alex_larra ↗</a><span>Trivia en la calle: «¿tú hubieras contestado bien?»</span></td><td class="big">41.9 M</td><td>1.1 M</td><td>36 K</td><td>3 K</td><td>62 K</td><td>42 s</td><td class="nw">15 ene 2024</td><td>⭐ 53×<br><small>789 K seg.</small></td><td>2.9 %</td></tr>
+   <tr><td>3</td><td class="vid"><a href="https://www.tiktok.com/@casaverde72/video/7264674157000953093" target="_blank" rel="noopener">@casaverde72 ↗</a><span>Experimento social sobre relaciones y feminismo</span></td><td class="big">37.9 M</td><td>4.1 M</td><td>0</td><td>0</td><td>0</td><td>87 s</td><td class="nw">7 ago 2023</td><td>⭐ 21×<br><small>1.8 M seg.</small></td><td>10.8 %</td></tr>
+   <tr><td>4</td><td class="vid"><a href="https://www.tiktok.com/@denzyjimena/video/7607654162976951572" target="_blank" rel="noopener">@denzyjimena ↗</a><span>Pregunta confusa en la calle (humor)</span></td><td class="big">29.5 M</td><td>1.5 M</td><td>7 K</td><td>331 K</td><td>91 K</td><td>28 s</td><td class="nw">16 feb 2026</td><td>⭐ 93×<br><small>317 K seg.</small></td><td>6.5 %</td></tr>
+   <tr><td>5</td><td class="vid"><a href="https://www.tiktok.com/@soyroxmx/video/7234630910329605382" target="_blank" rel="noopener">@soyroxmx ↗</a><span>«Dime 5 palabras en inglés», parte 1</span></td><td class="big">27.2 M</td><td>2.1 M</td><td>10 K</td><td>120 K</td><td>62 K</td><td>17 s</td><td class="nw">18 may 2023</td><td>⭐ 25×<br><small>1.1 M seg.</small></td><td>8.4 %</td></tr>
+   <tr><td>6</td><td class="vid"><a href="https://www.tiktok.com/@lacalleopinacontenido/video/7609072811835002132" target="_blank" rel="noopener">@lacalleopinacontenido ↗</a><span>Cultura general en la calle: «a ver cuál pega»</span></td><td class="big">17.5 M</td><td>1.1 M</td><td>11 K</td><td>50 K</td><td>55 K</td><td>230 s</td><td class="nw">20 feb 2026</td><td>⭐ 82×<br><small>214 K seg.</small></td><td>6.9 %</td></tr>
+   <tr><td>7</td><td class="vid"><a href="https://www.tiktok.com/@meencantacancun/video/7667073432106011925" target="_blank" rel="noopener">@meencantacancun ↗</a><span>Entrevistas en Cancún y Mérida</span></td><td class="big">4.3 M</td><td>378 K</td><td>3 K</td><td>22 K</td><td>71 K</td><td>60 s</td><td class="nw">26 jul 2026</td><td>⭐ 105×<br><small>41 K seg.</small></td><td>11.0 %</td></tr>
+   <tr><td>8</td><td class="vid"><a href="https://www.tiktok.com/@constanzavpaura/video/7237183656312278299" target="_blank" rel="noopener">@constanzavpaura ↗</a><span>Preguntas a la gente sobre Latinoamérica</span></td><td class="big">2.2 M</td><td>219 K</td><td>3 K</td><td>6 K</td><td>9 K</td><td>55 s</td><td class="nw">25 may 2023</td><td>⭐ 16×<br><small>136 K seg.</small></td><td>10.7 %</td></tr>
+   <tr><td>9</td><td class="vid"><a href="https://www.tiktok.com/@apaimpredecible/video/7693649815913172238" target="_blank" rel="noopener">@apaimpredecible ↗</a><span>«¿Qué te da más miedo perder?» en Mexicali</span></td><td class="big">2.1 M</td><td>224 K</td><td>900</td><td>13 K</td><td>18 K</td><td>60 s</td><td class="nw">6 oct 2026</td><td>⭐ 78×<br><small>27 K seg.</small></td><td>12.2 %</td></tr>
+   <tr><td>10</td><td class="vid"><a href="https://www.tiktok.com/@misstercermundo/video/7324016199182896389" target="_blank" rel="noopener">@misstercermundo ↗</a><span>«¿Los niños deben trabajar?»: tema social en la calle</span></td><td class="big">368 K</td><td>26 K</td><td>155</td><td>275</td><td>1 K</td><td>51 s</td><td class="nw">14 ene 2024</td><td>0.3×<br><small>1.3 M seg.</small></td><td>7.6 %</td></tr>
+   <tr><td>11</td><td class="vid"><a href="https://www.tiktok.com/@ongpsiembra/video/7374193162169928992" target="_blank" rel="noopener">@ongpsiembra ↗</a><span>Preguntas en la calle sobre salud mental</span></td><td class="big">154 K</td><td>1 K</td><td>36</td><td>2 K</td><td>670</td><td>79 s</td><td class="nw">28 may 2024</td><td>⭐ 12×<br><small>13 K seg.</small></td><td>2.4 %</td></tr>
+  </table></div></details>
+ <details class="inv" id="inv-seguridad"><summary><span class="ik">07</span> seguridad <small>6 videos</small></summary>
+  <p class="invnota">Ojo: la mayoría de los 49 videos con 100K+ son de guardias de seguridad privada, cámaras y humor. Aquí solo van los de seguridad pública.</p>
+  <div class="tw"><table class="invt"><tr><th>#</th><th>Video</th><th>Vistas</th><th>Likes</th><th>Coment.</th><th>Compart.</th><th>Guard.</th><th>Dur.</th><th>Fecha</th><th>Veces sus seguidores</th><th>Interacción</th></tr>
+   <tr><td>1</td><td class="vid"><a href="https://www.tiktok.com/@n.mas/video/7613464730371378439" target="_blank" rel="noopener">@n.mas ↗</a><span>Motociclistas no se detienen en un retén de revisión</span></td><td class="big">20.1 M</td><td>598 K</td><td>7 K</td><td>29 K</td><td>36 K</td><td>51 s</td><td class="nw">4 mar 2026</td><td>2.8×<br><small>7.1 M seg.</small></td><td>3.3 %</td></tr>
+   <tr><td>2</td><td class="vid"><a href="https://www.tiktok.com/@unotv/video/7646558507751312658" target="_blank" rel="noopener">@unotv ↗</a><span>La SSC investiga a una oficial de Tránsito en CDMX</span></td><td class="big">3.3 M</td><td>48 K</td><td>4 K</td><td>6 K</td><td>4 K</td><td>25 s</td><td class="nw">1 jun 2026</td><td>0.8×<br><small>4.2 M seg.</small></td><td>1.9 %</td></tr>
+   <tr><td>3</td><td class="vid"><a href="https://www.tiktok.com/@aztecanoticias/video/7714572660000296200" target="_blank" rel="noopener">@aztecanoticias ↗</a><span>Zacatecas vive la peor crisis de seguridad de su historia</span></td><td class="big">2.7 M</td><td>206 K</td><td>2 K</td><td>21 K</td><td>21 K</td><td>82 s</td><td class="nw">1 dic 2026</td><td>0.1×<br><small>19.1 M seg.</small></td><td>9.3 %</td></tr>
+   <tr><td>4</td><td class="vid"><a href="https://www.tiktok.com/@latinus_us/video/7665748753931947285" target="_blank" rel="noopener">@latinus_us ↗</a><span>El Ejército despliega 100 elementos de Fuerzas Especiales</span></td><td class="big">2.6 M</td><td>226 K</td><td>2 K</td><td>5 K</td><td>15 K</td><td>30 s</td><td class="nw">23 jul 2026</td><td>0.1×<br><small>26.1 M seg.</small></td><td>9.6 %</td></tr>
+   <tr><td>5</td><td class="vid"><a href="https://www.tiktok.com/@reforma/video/7605711611952631057" target="_blank" rel="noopener">@reforma ↗</a><span>Guardaespaldas enfrentan a asaltantes en Uruapan</span></td><td class="big">1.6 M</td><td>52 K</td><td>380</td><td>1 K</td><td>4 K</td><td>43 s</td><td class="nw">11 feb 2026</td><td>1.0×<br><small>1.6 M seg.</small></td><td>3.6 %</td></tr>
+   <tr><td>6</td><td class="vid"><a href="https://www.tiktok.com/@latinus_us/video/7717424605350186261" target="_blank" rel="noopener">@latinus_us ↗</a><span>En 2028 las Fuerzas Armadas dejarán la seguridad pública</span></td><td class="big">436 K</td><td>30 K</td><td>1 K</td><td>1 K</td><td>3 K</td><td>58 s</td><td class="nw">9 dic 2026</td><td>0.0×<br><small>26.1 M seg.</small></td><td>8.0 %</td></tr>
+  </table></div></details>
+ <details class="inv" id="inv-agua"><summary><span class="ik">08</span> agua <small>1 videos</small></summary>
+  <p class="invnota">Ojo: casi todo lo que sale es salud («agua en ayunas»), recetas y humor. Solo 1 video habla del servicio de agua.</p>
+  <div class="tw"><table class="invt"><tr><th>#</th><th>Video</th><th>Vistas</th><th>Likes</th><th>Coment.</th><th>Compart.</th><th>Guard.</th><th>Dur.</th><th>Fecha</th><th>Veces sus seguidores</th><th>Interacción</th></tr>
+   <tr><td>1</td><td class="vid"><a href="https://www.tiktok.com/@claudelvallemx/video/7594616333556272392" target="_blank" rel="noopener">@claudelvallemx ↗</a><span>«¿Qué es esta cochinada?»: agua sucia de la llave en Guadalajara</span></td><td class="big">245 K</td><td>3 K</td><td>194</td><td>2 K</td><td>273</td><td>13 s</td><td class="nw">12 ene 2026</td><td>⭐ 10.0×<br><small>25 K seg.</small></td><td>2.0 %</td></tr>
+  </table></div></details>
+ <div class="p y" style="margin-top:34px"><div class="num">⚡</div><h3>Hazlo tú: el prompt de esta investigación</h3><div class="meta">Perplexity, Gemini o Claude · 20 min</div>
+<pre id="kinv">Lanza una investigación de contenido viral en TikTok con estas palabras clave:
+[escribe de 5 a 8, por ejemplo: lluvias, baches, inundaciones, apagones, corrupción, entrevistas calle, seguridad, agua]
+
+Busca cada palabra en la pestaña Videos de TikTok, ordena por vistas y quédate con los videos de 100 mil vistas o más que sirvan para comunicación pública (quita los que no tengan que ver, por ejemplo guardias privados en «seguridad» o recetas en «agua»).
+
+De cada video mide y ponlo en una tabla por palabra clave, de más a menos vistas:
+# | Cuenta y link | Qué es (1 línea) | Gancho visual (lo que se ve en el primer segundo) | Gancho textual (el texto en pantalla) | Vistas | Likes | Comentarios | Compartidos | Guardados | Duración | Fecha | Seguidores de la cuenta | Veces sus seguidores | Interacción %
+
+Cómo calcular:
+- Veces sus seguidores = vistas ÷ seguidores. Si da 3 o más, márcalo con ⭐: el tema jaló solo, no la fama de la cuenta.
+- Interacción % = (likes + comentarios + compartidos + guardados) ÷ vistas × 100.
+
+Arriba de las tablas pon un resumen: por cada palabra, cuántos videos revisaste, cuántos pasan 100 mil y cuántos pasan el millón.
+
+Al final dime:
+1. Las 3 palabras más fuertes y la más débil.
+2. 5 patrones de lo que funciona: quién habla, formato, duración, tono y gancho.
+3. Los videos con ⭐ y por qué crees que funcionaron.
+4. Palabras clave más precisas para buscar después (por ejemplo, «sin agua» en vez de «agua»).
+5. 5 ideas de video para mí, inspiradas en lo que funcionó, sin copiarlo.
+
+Reglas:
+- Nunca inventes cifras, links ni ganchos. Si no puedes ver un dato, pon «—» y dime dónde lo encuentro.
+- Si no puedes entrar a TikTok, dímelo y pídeme que te pegue capturas o los datos de cada video.
+- Balance: no juzgues a ninguna cuenta ni partido como bueno o malo.</pre><button onclick="cp('kinv',this)">Copiar prompt</button>
+<p class="tip">👀 Si la IA no puede ver las cifras de TikTok, búscalas tú: pestaña Videos, ordena por vistas (una extensión de Chrome para ordenar TikTok te ayuda) y pégale capturas de cada video. Sin dato real, no se usa.</p></div>
+ <div class="rules" style="margin-top:26px"><b>CÓMO LEER LA TABLA</b><ul><li><b>Veces sus seguidores:</b> vistas ÷ seguidores. 3× o más = el tema se ganó solo el alcance.</li><li><b>Interacción:</b> (likes + comentarios + compartidos + guardados) ÷ vistas.</li><li><b>Muchos compartidos</b> = la gente se lo manda a alguien. <b>Muchos guardados</b> = le sirvió.</li></ul></div>
+ <div class="invsug"><b>Palabras que podríamos buscar después</b> (aún no buscadas):<ul>
+  <li><b>agua:</b> sin agua · pipas de agua · tandeo · cortes de agua</li>
+  <li><b>seguridad:</b> inseguridad · extorsión · asaltos · policías</li>
+  <li><b>baches:</b> socavón · calles en mal estado</li>
+  <li><b>apagones:</b> sin luz · CFE</li>
+  <li><b>entrevistas calle:</b> preguntas en la calle (es el hashtag que más usan)</li>
+ </ul></div>
+ <a class="btn big" href="investigacion-tiktok-de-0-a-viral.csv" download>⬇ Descargar la tabla (.csv)</a>
+</div></section><!--INV-END-->
+
+<footer><div class="wrap">CANVAS ADS SCHOOL · <span>#FormandoPoder</span> · @canvasadschool</div></footer>
+<script>
+function cp(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{const t=b.textContent;b.textContent='¡Copiado!';b.classList.add('ok');setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},1600)})}
+</script>
+</body></html>
